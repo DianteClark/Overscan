@@ -191,7 +191,10 @@ export class OverscanGame implements ValueHost, ControllerHost {
       const w = parent.clientWidth || window.innerWidth;
       const h = parent.clientHeight || window.innerHeight;
       const fit = Math.min(w / this.width, h / this.height);
-      scale = fit >= 1 ? Math.floor(fit) : fit;
+      // Whole-number zoom keeps pixels crisp, but don't waste lots of space
+      scale =
+        Math.floor(fit) >= 2 || fit < 1 ? Math.max(1, Math.floor(fit)) : fit;
+      if (fit < 1) scale = fit;
     }
     canvas.style.width = `${Math.round(this.width * scale)}px`;
     canvas.style.height = `${Math.round(this.height * scale)}px`;
