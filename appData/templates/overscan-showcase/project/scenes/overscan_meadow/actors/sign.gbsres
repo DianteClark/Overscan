@@ -1,0 +1,41 @@
+{
+  "_resourceType": "actor",
+  "id": "9b320c83-279b-54e3-ab9d-aeb6f46375a5",
+  "_index": 2,
+  "symbol": "actor_sign",
+  "prefabId": "",
+  "name": "Sign",
+  "coordinateType": "tiles",
+  "x": 18,
+  "y": 24,
+  "frame": 0,
+  "animate": false,
+  "spriteSheetId": "66610966-2297-55f8-9532-3b6a0c560c7a",
+  "paletteId": "",
+  "direction": "down",
+  "moveSpeed": 1,
+  "animSpeed": 15,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "id": "5ceeded1-16dd-5f38-bafa-4766fe0310db",
+      "command": "EVENT_TEXT",
+      "args": {
+        "text": [
+          "Overscan Meadow",
+          "North: the cottage. East: the lake."
+        ],
+        "avatarId": ""
+      }
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

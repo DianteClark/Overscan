@@ -36,3 +36,4 @@ flamegraph.html
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+appData/overscan-player/player.js

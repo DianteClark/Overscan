@@ -1,0 +1,12 @@
+{
+  "_resourceType": "background",
+  "id": "46aba740-bc26-5e80-a5f8-7f3989f32ed6",
+  "name": "cottage",
+  "symbol": "bg_cottage",
+  "filename": "cottage.png",
+  "width": 40,
+  "height": 23,
+  "imageWidth": 320,
+  "imageHeight": 184,
+  "autoColor": false
+}

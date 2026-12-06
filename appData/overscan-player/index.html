@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, user-scalable=no"
+    />
+    <title>Overscan Game</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #0b0b10;
+        overflow: hidden;
+        font-family: system-ui, sans-serif;
+      }
+      #overscan-screen {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #overscan-status {
+        position: absolute;
+        inset: auto 0 16px 0;
+        text-align: center;
+        color: #8a8aa0;
+        font-size: 13px;
+      }
+      #overscan-touch {
+        display: none;
+        position: absolute;
+        inset: auto 0 0 0;
+        padding: 16px;
+        justify-content: space-between;
+        align-items: flex-end;
+        pointer-events: none;
+      }
+      #overscan-touch .pad,
+      #overscan-touch .buttons {
+        position: relative;
+        width: 132px;
+        height: 132px;
+        pointer-events: auto;
+      }
+      #overscan-touch [data-button] {
+        position: absolute;
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.14);
+        color: rgba(255, 255, 255, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      #overscan-touch [data-button].down {
+        background: rgba(255, 255, 255, 0.35);
+      }
+      [data-button="up"] { left: 44px; top: 0; }
+      [data-button="down"] { left: 44px; top: 88px; }
+      [data-button="left"] { left: 0; top: 44px; }
+      [data-button="right"] { left: 88px; top: 44px; }
+      [data-button="a"] { right: 0; top: 24px; border-radius: 50% !important; }
+      [data-button="b"] { right: 60px; top: 64px; border-radius: 50% !important; }
+      [data-button="start"] { right: 0; top: 104px; width: 56px !important; height: 24px !important; font-size: 10px; }
+    </style>
+  </head>
+  <body>
+    <div id="overscan-screen"></div>
+    <div id="overscan-status">Loading…</div>
+    <div id="overscan-touch">
+      <div class="pad">
+        <div data-button="up">▲</div>
+        <div data-button="left">◀</div>
+        <div data-button="right">▶</div>
+        <div data-button="down">▼</div>
+      </div>
+      <div class="buttons">
+        <div data-button="a">A</div>
+        <div data-button="b">B</div>
+        <div data-button="start">START</div>
+      </div>
+    </div>
+    <script src="game.js"></script>
+    <script src="player.js"></script>
+  </body>
+</html>

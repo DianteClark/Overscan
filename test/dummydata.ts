@@ -386,6 +386,9 @@ export const dummyProjectData: ProjectData = {
     autoTileFlipEnabled: true,
     webTemplate: "",
     selectedSceneTilesetId: "",
+    platformProfile: "gameboy",
+    overscanScreenWidth: 320,
+    overscanScreenHeight: 180,
   },
 };
 
@@ -695,6 +698,9 @@ export const dummySettingsResource: SettingsResource = {
   autoTileFlipEnabled: true,
   webTemplate: "",
   selectedSceneTilesetId: "",
+  platformProfile: "gameboy",
+  overscanScreenWidth: 320,
+  overscanScreenHeight: 180,
 };
 
 export const dummyVariablesResource: VariablesResource = {
@@ -842,6 +848,9 @@ export const dummyProjectResources: ProjectResources = {
     autoTileFlipEnabled: true,
     webTemplate: "",
     selectedSceneTilesetId: "",
+    platformProfile: "gameboy",
+    overscanScreenWidth: 320,
+    overscanScreenHeight: 180,
   },
 };
 

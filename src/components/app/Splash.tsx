@@ -19,6 +19,8 @@ import {
 } from "ui/splash/Splash";
 import { SplashProject, SplashProjectClearButton } from "ui/splash/Projects";
 import { SplashTemplateSelect } from "ui/splash/Templates";
+import { PlatformProfileSelect } from "ui/splash/PlatformProfileSelect";
+import type { PlatformProfileId } from "shared/lib/profiles";
 import GlobalStyle from "ui/globalStyle";
 import ThemeProvider from "ui/theme/ThemeProvider";
 import logoFile from "ui/icons/app_icon_256.png";
@@ -32,6 +34,7 @@ import inbuiltPatrons from "patrons.json";
 import gbs2Preview from "assets/templatePreview/gbs2.png";
 import gbhtmlPreview from "assets/templatePreview/gbhtml.png";
 import blankPreview from "assets/templatePreview/blank.png";
+import overscanShowcasePreview from "assets/templatePreview/overscan-showcase.png";
 import useWindowFocus from "ui/hooks/use-window-focus";
 import l10n from "shared/lib/lang/l10n";
 import API from "renderer/lib/api";
@@ -106,6 +109,8 @@ const silverContributors = [...contributorsExternal]
 const Splash = () => {
   const [loading, setLoading] = useState(true);
   const [templateId, setTemplateId] = useState("gbs2");
+  const [platformProfile, setPlatformProfile] =
+    useState<PlatformProfileId>("gameboy");
   const [section, setSection] = useState<SplashTabSection>();
   const [openCredits, setOpenCredits] = useState(false);
   const [recentProjects, setRecentProjects] = useState<RecentProjectData[]>([]);
@@ -162,6 +167,13 @@ const Splash = () => {
         description: l10n("SPLASH_SAMPLE_PROJECT_ORIGINAL_DESCRIPTION"),
       },
       {
+        id: "overscan-showcase",
+        name: l10n("SPLASH_OVERSCAN_SHOWCASE"),
+        preview: overscanShowcasePreview,
+        videoPreview: false,
+        description: l10n("SPLASH_OVERSCAN_SHOWCASE_DESCRIPTION"),
+      },
+      {
         id: "blank",
         name: l10n("SPLASH_BLANK_PROJECT"),
         preview: blankPreview,
@@ -171,6 +183,16 @@ const Splash = () => {
     ],
     [],
   );
+
+  // Templates built for a specific profile switch the picker to match
+  const onChangeTemplate = (newTemplateId: string) => {
+    setTemplateId(newTemplateId);
+    if (newTemplateId === "overscan-showcase") {
+      setPlatformProfile("uncapped");
+    } else if (templateId === "overscan-showcase") {
+      setPlatformProfile("gameboy");
+    }
+  };
 
   const onSetTab = (tab: SplashTabSection) => () => {
     setSection(tab);
@@ -247,6 +269,7 @@ const Splash = () => {
         name,
         template: templateId,
         path,
+        platformProfile,
       });
       API.project.openProject(projectPath);
     } catch (err) {
@@ -381,7 +404,20 @@ const Splash = () => {
                     templates={templates}
                     templatePlugins={templatePlugins}
                     value={templateId}
-                    onChange={setTemplateId}
+                    onChange={onChangeTemplate}
+                    disabled={creating}
+                  />
+                </FormField>
+              </FormRow>
+              <FormRow>
+                <FormField
+                  name="platformProfile"
+                  label={l10n("SPLASH_PLATFORM_PROFILE")}
+                >
+                  <PlatformProfileSelect
+                    name="platformProfile"
+                    value={platformProfile}
+                    onChange={setPlatformProfile}
                     disabled={creating}
                   />
                 </FormField>

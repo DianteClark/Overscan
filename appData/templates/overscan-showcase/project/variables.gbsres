@@ -1,0 +1,16 @@
+{
+  "_resourceType": "variables",
+  "variables": [
+    {
+      "id": "0",
+      "name": "Intro Seen",
+      "symbol": "var_intro_seen"
+    },
+    {
+      "id": "1",
+      "name": "Dragon Visits",
+      "symbol": "var_dragon_visits"
+    }
+  ],
+  "constants": []
+}

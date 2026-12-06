@@ -1,0 +1,102 @@
+{
+  "_resourceType": "actor",
+  "id": "59f4308c-b9e0-5320-9028-ffc6ad98c9fa",
+  "_index": 11,
+  "symbol": "actor_butterfly_9",
+  "prefabId": "",
+  "name": "Butterfly 9",
+  "coordinateType": "tiles",
+  "x": 7,
+  "y": 27,
+  "frame": 0,
+  "animate": true,
+  "spriteSheetId": "73bc3ef0-7d8a-55e8-874d-eed3e42ce75f",
+  "paletteId": "",
+  "direction": "down",
+  "moveSpeed": 0.5,
+  "animSpeed": 7,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [],
+  "startScript": [
+    {
+      "id": "5c5c3d97-237b-5176-97bd-f0ac8f1002c3",
+      "command": "EVENT_ACTOR_COLLISIONS_DISABLE",
+      "args": {
+        "actorId": "$self$"
+      }
+    }
+  ],
+  "updateScript": [
+    {
+      "id": "4c461f6f-33a5-55e1-a023-ca79c9e322bf",
+      "command": "EVENT_ACTOR_MOVE_RELATIVE",
+      "args": {
+        "actorId": "$self$",
+        "x": {
+          "type": "number",
+          "value": 2
+        },
+        "y": {
+          "type": "number",
+          "value": 2
+        },
+        "moveType": "diagonal",
+        "useCollisions": false,
+        "collideWith": []
+      }
+    },
+    {
+      "id": "98bc16cd-d72f-5029-b6a6-1a464f10c244",
+      "command": "EVENT_WAIT",
+      "args": {
+        "time": {
+          "type": "number",
+          "value": 0.5
+        },
+        "frames": {
+          "type": "number",
+          "value": 12
+        }
+      }
+    },
+    {
+      "id": "00f35881-d76e-5912-8bfc-163cce8654eb",
+      "command": "EVENT_ACTOR_MOVE_RELATIVE",
+      "args": {
+        "actorId": "$self$",
+        "x": {
+          "type": "number",
+          "value": -2
+        },
+        "y": {
+          "type": "number",
+          "value": -2
+        },
+        "moveType": "diagonal",
+        "useCollisions": false,
+        "collideWith": []
+      }
+    },
+    {
+      "id": "0b524424-3478-5747-a17b-63ef7aa7f80b",
+      "command": "EVENT_WAIT",
+      "args": {
+        "time": {
+          "type": "number",
+          "value": 0.5
+        },
+        "frames": {
+          "type": "number",
+          "value": 18
+        }
+      }
+    }
+  ],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

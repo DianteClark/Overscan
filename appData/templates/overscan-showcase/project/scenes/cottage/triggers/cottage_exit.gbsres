@@ -1,0 +1,33 @@
+{
+  "_resourceType": "trigger",
+  "id": "47e8953b-28f0-5dd5-8a61-de5e845dcbee",
+  "_index": 0,
+  "symbol": "trigger_cottage_exit",
+  "prefabId": "",
+  "name": "cottage_exit",
+  "x": 18,
+  "y": 21,
+  "width": 4,
+  "height": 1,
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "id": "a1386499-d182-5705-b449-7113e1383536",
+      "command": "EVENT_SWITCH_SCENE",
+      "args": {
+        "sceneId": "30e4fe3c-c92d-540f-99fc-50ce36ea1fff",
+        "x": {
+          "type": "number",
+          "value": 15
+        },
+        "y": {
+          "type": "number",
+          "value": 22
+        },
+        "direction": "down",
+        "fadeSpeed": "2"
+      }
+    }
+  ],
+  "leaveScript": []
+}

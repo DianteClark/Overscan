@@ -1,0 +1,83 @@
+{
+  "_resourceType": "actor",
+  "id": "826779e6-fb8e-55b1-87ca-e7cb235fa37e",
+  "_index": 1,
+  "symbol": "actor_dragon",
+  "prefabId": "",
+  "name": "Dragon",
+  "coordinateType": "tiles",
+  "x": 50,
+  "y": 15,
+  "frame": 0,
+  "animate": true,
+  "spriteSheetId": "103d0191-90af-55ab-91bd-d622e53e66e8",
+  "paletteId": "",
+  "direction": "down",
+  "moveSpeed": 1,
+  "animSpeed": 7,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "id": "86aab0d5-0be2-5c5e-954b-414bb3dd2343",
+      "command": "EVENT_ACTOR_EMOTE",
+      "args": {
+        "actorId": "$self$",
+        "emoteId": "e9e38933-9942-44ca-943c-a85fa46d8139"
+      }
+    },
+    {
+      "id": "e9dfbc6a-2b6c-505c-ae9b-31121dfb5dd1",
+      "command": "EVENT_INC_VALUE",
+      "args": {
+        "variable": "1"
+      }
+    },
+    {
+      "id": "7ab2817d-fdf7-57b6-9fda-6494945833f6",
+      "command": "EVENT_TEXT",
+      "args": {
+        "text": [
+          "Rawr! I'm 48x48 pixels.",
+          "On a Game Boy I'd need 18 hardware sprites and break the 10-per-line limit."
+        ],
+        "avatarId": ""
+      }
+    },
+    {
+      "id": "4b8508cd-fb81-5fbd-bee1-7d1573f825d0",
+      "command": "EVENT_IF_VALUE",
+      "args": {
+        "variable": "1",
+        "operator": ">=",
+        "comparator": {
+          "type": "number",
+          "value": 3
+        }
+      },
+      "children": {
+        "true": [
+          {
+            "id": "59f36a19-f59c-5800-8de4-3e6d683fb55e",
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": [
+                "You've visited me $01$ times. Variables work exactly like GB Studio."
+              ],
+              "avatarId": ""
+            }
+          }
+        ],
+        "false": []
+      }
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

@@ -7,12 +7,45 @@ import copy from "lib/helpers/fsCopy";
 import { getGlobalPluginsPath } from "lib/pluginManager/globalPlugins";
 import { Value } from "@sinclair/typebox/value";
 import { ProjectMetadataResource } from "shared/lib/resources/types";
+import {
+  getPlatformProfile,
+  isPlatformProfileId,
+  type PlatformProfileId,
+} from "shared/lib/profiles";
 
 export interface CreateProjectInput {
   name: string;
   template: string;
   path: string;
+  /** Overscan platform profile for the new project (defaults to template's) */
+  platformProfile?: PlatformProfileId;
 }
+
+/**
+ * Write the chosen platform profile into the new project's settings file,
+ * keeping any settings the template already has.
+ */
+export const applyPlatformProfileToProject = async (
+  projectPath: string,
+  platformProfile: PlatformProfileId,
+) => {
+  const settingsPath = path.join(projectPath, "project", "settings.gbsres");
+  const existing: Record<string, unknown> = fs.existsSync(settingsPath)
+    ? await fs.readJSON(settingsPath)
+    : { _resourceType: "settings" };
+  const profile = getPlatformProfile(platformProfile);
+  const next: Record<string, unknown> = {
+    ...existing,
+    _resourceType: "settings",
+    platformProfile: profile.id,
+  };
+  if (profile.screen.resizable) {
+    next.overscanScreenWidth = profile.screen.width;
+    next.overscanScreenHeight = profile.screen.height;
+  }
+  await fs.ensureDir(path.dirname(settingsPath));
+  await fs.writeJSON(settingsPath, next, { spaces: 2 });
+};
 
 export const shouldIgnoreTemplatePath =
   (templatePath: string) =>
@@ -55,6 +88,10 @@ const createProject = async (options: CreateProjectInput) => {
   await copy(templatePath, projectPath, {
     ignore: shouldIgnoreTemplatePath(templatePath),
   });
+
+  if (options.platformProfile && isPlatformProfileId(options.platformProfile)) {
+    await applyPlatformProfileToProject(projectPath, options.platformProfile);
+  }
 
   await fs.unlink(projectTmpDataPath);
   await fs.writeJSON(projectDataPath, projectMetadata, { spaces: 2 });

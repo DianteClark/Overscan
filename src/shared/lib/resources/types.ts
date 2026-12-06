@@ -900,6 +900,14 @@ export const CollisionTileDef = Type.Object({
 
 export type CollisionTileDef = Static<typeof CollisionTileDef>;
 
+export const PlatformProfileSetting = Type.Union([
+  Type.Literal("gameboy"),
+  Type.Literal("fantasy128"),
+  Type.Literal("uncapped"),
+]);
+
+export type PlatformProfileSetting = Static<typeof PlatformProfileSetting>;
+
 export const SettingsResource = Type.Object({
   _resourceType: Type.Literal("settings"),
   startSceneId: Type.String(),
@@ -994,6 +1002,9 @@ export const SettingsResource = Type.Object({
   autoTileFlipEnabled: Type.Boolean(),
   webTemplate: Type.String(),
   selectedSceneTilesetId: Type.String(),
+  platformProfile: PlatformProfileSetting,
+  overscanScreenWidth: Type.Number(),
+  overscanScreenHeight: Type.Number(),
 });
 
 export type SettingsResource = Static<typeof SettingsResource>;

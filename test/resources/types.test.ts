@@ -653,6 +653,9 @@ describe("TypeBox Schemas", () => {
       autoTileFlipEnabled: true,
       webTemplate: "",
       selectedSceneTilesetId: "",
+      platformProfile: "gameboy",
+      overscanScreenWidth: 320,
+      overscanScreenHeight: 180,
     };
     const invalidSettings = {
       _resourceType: "settings",
