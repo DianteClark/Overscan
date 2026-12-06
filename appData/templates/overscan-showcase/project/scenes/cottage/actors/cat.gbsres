@@ -1,0 +1,48 @@
+{
+  "_resourceType": "actor",
+  "id": "0eb5778d-736f-52d6-89b7-a6e61e985caf",
+  "_index": 1,
+  "symbol": "actor_cat",
+  "prefabId": "",
+  "name": "Cat",
+  "coordinateType": "tiles",
+  "x": 21,
+  "y": 16,
+  "frame": 0,
+  "animate": true,
+  "spriteSheetId": "ddca2a4c-0059-5f62-a9fb-e9ac3cfa1298",
+  "paletteId": "",
+  "direction": "down",
+  "moveSpeed": 1,
+  "animSpeed": 31,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "id": "b82d2b72-dc7a-5d48-b40b-4c7f1b397c9f",
+      "command": "EVENT_ACTOR_EMOTE",
+      "args": {
+        "actorId": "$self$",
+        "emoteId": "e20504d8-3d88-4b71-b6d3-0e291bab970b"
+      }
+    },
+    {
+      "id": "39f194ff-9bfc-55cb-b5cc-9d2a089eeb82",
+      "command": "EVENT_TEXT",
+      "args": {
+        "text": [
+          "Zzz... purr..."
+        ],
+        "avatarId": ""
+      }
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

@@ -28,6 +28,7 @@ export const defaultWebTemplateRoot = normalize(
   `${rootDir}/appData/webTemplates/binjgb`,
 );
 export const projectTemplatesRoot = normalize(`${rootDir}/appData/templates`);
+export const overscanPlayerRoot = normalize(`${rootDir}/appData/overscan-player`);
 export const musicTemplatesRoot = normalize(`${rootDir}/appData/music`);
 export const localesRoot = normalize(`${rootDir}/src/lang`);
 export const eventsRoot = normalize(`${rootDir}/src/lib/events`);
@@ -349,6 +350,9 @@ export const defaultProjectSettings: Settings = {
   autoTileFlipEnabled: true,
   webTemplate: "",
   selectedSceneTilesetId: "",
+  platformProfile: "gameboy",
+  overscanScreenWidth: 320,
+  overscanScreenHeight: 180,
 };
 
 export const defaultPalettes: Palette[] = [

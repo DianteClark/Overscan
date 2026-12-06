@@ -1,0 +1,22 @@
+{
+  "_resourceType": "settings",
+  "startSceneId": "30e4fe3c-c92d-540f-99fc-50ce36ea1fff",
+  "startX": 30,
+  "startY": 26,
+  "startMoveSpeed": 1.5,
+  "startAnimSpeed": 7,
+  "startDirection": "down",
+  "defaultFontId": "0c7c1705-dab6-476e-a5ce-17de23b3d591",
+  "defaultPlayerSprites": {
+    "TOPDOWN": "41f95d91-0f66-51a4-b777-1397a23e317b",
+    "ADVENTURE": "41f95d91-0f66-51a4-b777-1397a23e317b",
+    "PLATFORM": "41f95d91-0f66-51a4-b777-1397a23e317b",
+    "POINTNCLICK": "41f95d91-0f66-51a4-b777-1397a23e317b",
+    "SHMUP": "41f95d91-0f66-51a4-b777-1397a23e317b"
+  },
+  "platformProfile": "uncapped",
+  "overscanScreenWidth": 320,
+  "overscanScreenHeight": 180,
+  "colorMode": "color",
+  "spriteMode": "8x16"
+}

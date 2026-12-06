@@ -1,0 +1,103 @@
+{
+  "_resourceType": "actor",
+  "id": "ca735961-0460-5b8e-bf61-0cfd93dc3c81",
+  "_index": 0,
+  "symbol": "actor_wizard",
+  "prefabId": "",
+  "name": "Wizard",
+  "coordinateType": "tiles",
+  "x": 22,
+  "y": 22,
+  "frame": 0,
+  "animate": true,
+  "spriteSheetId": "1245c627-a168-5829-a4e7-52e1987d9023",
+  "paletteId": "",
+  "direction": "down",
+  "moveSpeed": 1,
+  "animSpeed": 31,
+  "isPinned": false,
+  "persistent": false,
+  "collisionGroup": "",
+  "collisionExtraFlags": [],
+  "prefabScriptOverrides": {},
+  "script": [
+    {
+      "id": "6a9a2f63-ea1f-55ec-ae5a-cdc111a077a6",
+      "command": "EVENT_TEXT",
+      "args": {
+        "text": [
+          "I'm Pixel, keeper of the Uncapped profile.",
+          "Every limit you know from Game Boy mode is just a setting here."
+        ],
+        "avatarId": ""
+      }
+    },
+    {
+      "id": "ec37a86c-8120-5eaa-9e1a-76d6e95300fb",
+      "command": "EVENT_CHOICE",
+      "args": {
+        "variable": "L0",
+        "trueText": "Show me!",
+        "falseText": "Maybe later"
+      }
+    },
+    {
+      "id": "d1e62880-ccf7-5496-8e0c-a23b413828db",
+      "command": "EVENT_IF_TRUE",
+      "args": {
+        "variable": "L0"
+      },
+      "children": {
+        "true": [
+          {
+            "id": "7f9779d3-bf61-5f64-8e13-c5a36467b600",
+            "command": "EVENT_CAMERA_SHAKE",
+            "args": {
+              "time": 0.4,
+              "magnitude": {
+                "type": "number",
+                "value": 3
+              }
+            }
+          },
+          {
+            "id": "5d67ec7d-4926-5f56-baad-12c6ad461b4d",
+            "command": "EVENT_ACTOR_EMOTE",
+            "args": {
+              "actorId": "826779e6-fb8e-55b1-87ca-e7cb235fa37e",
+              "emoteId": "4bc2c3bd-f20f-4497-af7c-38d1653b6e72"
+            }
+          },
+          {
+            "id": "89e7521f-fef8-5b0f-a1f8-812dbac19eb5",
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": [
+                "Ta-da! A 48x48 dragon, two dozen butterflies and true colour, all at once.",
+                "Your Game Boy projects still work too. Pick a profile per project."
+              ],
+              "avatarId": ""
+            }
+          }
+        ],
+        "false": [
+          {
+            "id": "fd9615d5-c7e1-5cef-ac31-88d992790d36",
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": [
+                "Come back any time!"
+              ],
+              "avatarId": ""
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "startScript": [],
+  "updateScript": [],
+  "hit1Script": [],
+  "hit2Script": [],
+  "hit3Script": []
+}

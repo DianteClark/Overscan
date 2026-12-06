@@ -44,6 +44,8 @@ import type {
   ProjectWindowMenuState,
   RecentProjectData,
 } from "renderer/lib/api/setup";
+import { exportOverscanWeb } from "lib/overscan/exportOverscanWeb";
+import { resolvePlatformProfile } from "shared/lib/profiles";
 import buildProject, {
   cancelCompileStepsInProgress,
 } from "lib/compiler/buildProject";
@@ -689,17 +691,23 @@ export const createPlay = async (
   url: string,
   sgb: boolean,
   debugEnabled?: boolean,
+  /** Content size for Overscan builds (defaults to Game Boy 3x) */
+  size?: { width: number; height: number },
 ) => {
   if (playWindow && sgb !== playWindowSgb) {
     playWindow.close();
     playWindow = null;
   }
 
+  if (playWindow && size) {
+    playWindow.setContentSize(size.width, size.height);
+  }
+
   if (!playWindow) {
     // Create the browser window.
     playWindow = new BrowserWindow({
-      width: sgb ? 512 : 480,
-      height: sgb ? 448 : 432,
+      width: size?.width ?? (sgb ? 512 : 480),
+      height: size?.height ?? (sgb ? 448 : 432),
       fullscreenable: false,
       autoHideMenuBar: true,
       useContentSize: true,
@@ -1589,6 +1597,65 @@ ipcMain.handle(
       colorOnly,
       buildType,
     );
+    // Projects using an Overscan profile other than Game Boy run on the
+    // Overscan runtime instead of building a ROM
+    const profile = resolvePlatformProfile(project.settings);
+    if (!profile.supportsRomBuild) {
+      if (buildType !== "web") {
+        const message = `The ${profile.name} profile can't build Game Boy ROMs. Use Play or Export Web instead.`;
+        buildErr(message);
+        return { status: "failed", stage: "prepare", error: message };
+      }
+      try {
+        const overscanOutput = Path.join(outputRoot, "build", "overscan");
+        buildLog(`Building with the Overscan runtime (${profile.name})...`);
+        const engineSchema = await loadEngineSchema(projectRoot);
+        await exportOverscanWeb({
+          project,
+          projectRoot,
+          destination: overscanOutput,
+          engineFields: engineSchema.fields,
+          warnings,
+        });
+        if (exportBuild) {
+          await copy(overscanOutput, `${projectRoot}/build/web`);
+          if (project.settings.openBuildFolderOnExport) {
+            shell.openPath(Path.join(projectRoot, "build", "web"));
+          }
+          buildLog(
+            `${l10n("COMPILER_BUILD_SUCCESS")} ${l10n(
+              "COMPILER_SITE_READY_AT",
+            )} ${Path.normalize(`${projectRoot}/build/web/index.html`)}`,
+          );
+        } else {
+          const scale = Math.max(
+            1,
+            Math.floor(
+              Math.min(
+                1280 / profile.screen.width,
+                960 / profile.screen.height,
+              ),
+            ),
+          );
+          createPlay(`file://${overscanOutput}/index.html`, false, false, {
+            width: profile.screen.width * scale,
+            height: profile.screen.height * scale,
+          });
+        }
+        const buildTime = Date.now() - buildStartTime;
+        buildLog(`${l10n("COMPILER_BUILD_TIME")}: ${msToHumanTime(buildTime)}`);
+        // ROM usage stats don't apply to Overscan builds
+        return { status: "success", usage: { status: "unavailable" } };
+      } catch (e) {
+        buildErr(e instanceof Error ? e.message : String(e));
+        return {
+          status: "failed",
+          stage: "prepare",
+          error: e instanceof Error ? e.message : String(e),
+        };
+      }
+    }
+
     try {
       const buildResult = await buildProject(project, {
         ...options,

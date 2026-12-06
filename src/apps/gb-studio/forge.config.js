@@ -12,6 +12,15 @@ module.exports = async () => {
   const { MakerAppImage } = await import("@reforged/maker-appimage");
 
   return {
+    hooks: {
+      // Bundle the Overscan runtime used by Overscan web builds / play window
+      generateAssets: async () => {
+        const {
+          buildOverscanPlayer,
+        } = require("../../scripts/buildOverscanPlayer.js");
+        await buildOverscanPlayer();
+      },
+    },
     makers: [
       {
         name: "@electron-forge/maker-squirrel",

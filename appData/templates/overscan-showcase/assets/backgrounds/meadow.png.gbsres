@@ -1,0 +1,12 @@
+{
+  "_resourceType": "background",
+  "id": "ee40084c-d9c5-5d66-8c60-76696c38a5d0",
+  "name": "meadow",
+  "symbol": "bg_meadow",
+  "filename": "meadow.png",
+  "width": 64,
+  "height": 36,
+  "imageWidth": 512,
+  "imageHeight": 288,
+  "autoColor": false
+}

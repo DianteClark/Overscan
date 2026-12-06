@@ -83,10 +83,10 @@ beforeEach(() => {
   jest
     .spyOn(HTMLCanvasElement.prototype, "getContext")
     .mockImplementation(
-      (contextId: string) =>
+      ((contextId: string) =>
         (contextId === "bitmaprenderer"
           ? bitmapContext
-          : canvasContext) as unknown as RenderingContext,
+          : canvasContext) as unknown as RenderingContext) as unknown as typeof HTMLCanvasElement.prototype.getContext,
     );
 });
 

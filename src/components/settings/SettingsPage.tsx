@@ -19,6 +19,7 @@ import { useRestoreScroll } from "ui/hooks/use-restore-scroll";
 import { useSaveScroll } from "ui/hooks/use-save-scroll";
 import { SettingsSectionColor } from "./section/SettingsSectionColor";
 import { SettingsSectionWeb } from "./section/SettingsSectionWeb";
+import { SettingsSectionPlatform } from "./section/SettingsSectionPlatform";
 import { SettingsSectionBuild } from "./section/SettingsSectionBuild";
 import { SettingsSectionSGB } from "./section/SettingsSectionSGB";
 import { SettingsSectionCart } from "./section/SettingsSectionCart";
@@ -85,6 +86,9 @@ const SettingsPage = () => {
                 onChange={onSearch}
               />
             </SettingsSearchWrapper>
+            <SettingsMenuItem onClick={onMenuItem("settingsPlatform")}>
+              {l10n("SETTINGS_PLATFORM")}
+            </SettingsMenuItem>
             <SettingsMenuItem onClick={onMenuItem("settingsColor")}>
               {l10n("SETTINGS_COLOR")}
             </SettingsMenuItem>
@@ -125,6 +129,7 @@ const SettingsPage = () => {
         </SettingsMenuColumn>
       )}
       <SettingsContentColumn ref={scrollRef}>
+        <SettingsSectionPlatform searchTerm={searchTerm} />
         <SettingsSectionColor searchTerm={searchTerm} />
         <SettingsSectionSGB searchTerm={searchTerm} />
         <SettingsSectionSceneTypes searchTerm={searchTerm} />

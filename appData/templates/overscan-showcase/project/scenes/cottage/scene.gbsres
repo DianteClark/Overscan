@@ -1,0 +1,23 @@
+{
+  "_resourceType": "scene",
+  "id": "79e48786-276e-5355-80f1-bec97ceb3658",
+  "_index": 0,
+  "type": "TOPDOWN",
+  "name": "Cottage",
+  "symbol": "scene_cottage",
+  "x": 700,
+  "y": 100,
+  "width": 40,
+  "height": 23,
+  "backgroundId": "46aba740-bc26-5e80-a5f8-7f3989f32ed6",
+  "tilesetId": "",
+  "colorModeOverride": "none",
+  "paletteIds": [],
+  "spritePaletteIds": [],
+  "autoFadeSpeed": 1,
+  "script": [],
+  "playerHit1Script": [],
+  "playerHit2Script": [],
+  "playerHit3Script": [],
+  "collisions": "0f16c+0018+0f7+00!0f8+0018+0f7+00!0f8+0018+0f7+00!0f8+0018+0f7+00!0f8+0018+0f7+00!0f8+004+0f5+0017+0f8+004+0f5+0017+0f8+0020+0f8+0020+0f8+0020+0f8+0020+0f8+0020+0f16+004+0f24+004+0f12+"
+}

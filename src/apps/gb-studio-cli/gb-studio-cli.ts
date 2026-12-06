@@ -13,10 +13,12 @@ import { getROMFilename } from "shared/lib/helpers/filePaths";
 import { exportWebBuild } from "lib/compiler/webBuild";
 import { collectBuildUsage } from "lib/compiler/buildUsage";
 import formatBuildUsageReport from "shared/lib/compiler/formatBuildUsageReport";
+import { exportOverscanWeb } from "lib/overscan/exportOverscanWeb";
 
 declare const VERSION: string;
 
-type Command = "export" | "make:rom" | "make:pocket" | "make:web";
+type Command =
+  "export" | "make:rom" | "make:pocket" | "make:web" | "make:overscan";
 
 type CLIOptions = {
   onlyData?: boolean;
@@ -49,6 +51,18 @@ const main = async (
 
   // Load engine schema
   const engineSchema = await loadEngineSchema(projectRoot);
+
+  if (command === "make:overscan") {
+    // Overscan runtime build: no GBDK/ROM step needed
+    await exportOverscanWeb({
+      project,
+      projectRoot,
+      destination,
+      engineFields: engineSchema.fields,
+      warnings: (message) => console.warn(message),
+    });
+    return;
+  }
 
   // Use OS default tmp
   const tmpPath = os.tmpdir();
@@ -173,6 +187,15 @@ program
   .description("Build for web from project file")
   .action((source, destination) => {
     main("make:web", source, destination);
+  });
+
+program
+  .command("make:overscan <projectFile> <destination>")
+  .description(
+    "Build a standalone web game that runs on the Overscan runtime (any platform profile)",
+  )
+  .action((source, destination) => {
+    main("make:overscan", source, destination);
   });
 
 program.option("-d, --onlyData", "Only replace data folder in destination");
